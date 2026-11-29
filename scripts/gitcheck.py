@@ -22,6 +22,9 @@ MAX_BRANCH_DESCRIPTION = 50
 
 _TYPE_ALT = "|".join(TYPES)
 BRANCH_RE = re.compile(rf"^(?:{_TYPE_ALT})/(?P<desc>[a-z0-9]+(?:-[a-z0-9]+)*)$")
+# Dependabot creates its own branches as dependabot/<ecosystem>/<dependency>; the
+# prefix is fixed by Dependabot and cannot be configured, so these names are exempt.
+DEPENDABOT_RE = re.compile(r"^dependabot/\S+$")
 HEADER_RE = re.compile(rf"^(?:{_TYPE_ALT})(?:\([a-z0-9._/-]+\))?!?: \S.*$")
 SPECIAL_PREFIXES = ("Merge ", 'Revert "', "fixup! ", "squash! ", "amend! ")
 
@@ -37,6 +40,8 @@ def _fail(what, rule, example):
 
 def check_branch(name):
     if name in ("main", "", "HEAD"):
+        return
+    if DEPENDABOT_RE.match(name):
         return
     m = BRANCH_RE.match(name)
     if not m:
