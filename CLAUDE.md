@@ -65,7 +65,7 @@ Follow the habits in `docs/how-to-research.md`. As an agent:
 
 Enforced by `scripts/gitcheck.py`, the hooks in `.githooks/` (enable them once with `make hooks`; `make init` does it for you) and the `conventions` CI job on pull requests.
 
-- Branches: `main`, or `<type>/<kebab-description>` with at most 50 characters in the description. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `style`, `revert`. Valid: `feat/note-search`, `fix/123-init-marker`. Invalid: `wip`, `Feature/Note`, `feat/Note_Search`.
+- Branches: `main`, or `<type>/<kebab-description>` with at most 50 characters in the description. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `style`, `revert`. `dependabot/*` branches are exempt: Dependabot names them and the prefix cannot be changed. Valid: `feat/note-search`, `fix/123-init-marker`. Invalid: `wip`, `Feature/Note`, `feat/Note_Search`.
 - Commits follow Conventional Commits: `type(scope)!: subject`. Scope and `!` are optional, the type is lowercase, no trailing period, the whole header at most 72 characters. Valid: `feat(notes): add note search`, `fix: reject empty title`, `refactor(media)!: rename build flags`. Invalid: `Added search`, `Feat: x`, `fix: done.`. Merge, `Revert "..."` and `fixup!` commits are allowed as git writes them.
 - Pull requests are squash-merged, and the PR title becomes the commit message, so write it as a commit header.
 - Agents: create a conventionally named branch before committing, and never commit on `main` unless the owner says so. Never use `--no-verify`. `SKIP_GITCHECK=1` is the owner's escape hatch, never yours.

@@ -25,6 +25,21 @@ class BranchTests(unittest.TestCase):
         for name in ["main", "feat/note-search", "fix/123-init-marker", "docs/readme"]:
             gitcheck.check_branch(name)
 
+    def test_dependabot_branches_are_exempt(self):
+        # Dependabot names these itself; the prefix cannot be changed.
+        for name in ["dependabot/github_actions/actions/setup-node-7",
+                     "dependabot/github_actions/actions/checkout-4",
+                     "dependabot/pip/django-5.0.1",
+                     "dependabot/npm_and_yarn/babel/core-7.12.3"]:
+            with self.subTest(name=name):
+                gitcheck.check_branch(name)
+
+    def test_dependabot_exemption_is_narrow(self):
+        for name in ["dependabot", "dependabot/", "Dependabot/pip/x-1",
+                     "dependabot/pip/x 1", "wip/dependabot/x"]:
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                gitcheck.check_branch(name)
+
     def test_branch_invalid(self):
         bad = ["feature/x", "feat/Note", "feat/", "feat/" + "a" * 51, "Main",
                "feat/a--b", "wip", "feat/-a", "feat/a-", "feat/a_b"]

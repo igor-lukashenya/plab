@@ -36,7 +36,7 @@ New to running a research? Read the [research playbook](docs/how-to-research.md)
 
 ## Git conventions
 
-- Branches are `main` or `<type>/<kebab-description>`, for example `feat/note-search` or `fix/init-marker`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `style`, `revert`.
+- Branches are `main` or `<type>/<kebab-description>`, for example `feat/note-search` or `fix/init-marker`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `style`, `revert`. `dependabot/*` branches are exempt, because Dependabot names them and the prefix cannot be changed.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope)!: subject`, header at most 72 characters, no trailing period.
 - Pull requests are squash-merged and the PR title is the commit message, so it follows the same rule.
 - `make hooks` enables the checks locally (`make init` runs it for you). The `conventions` CI job checks the branch name, the PR title and the commit headers on every pull request.
