@@ -14,6 +14,8 @@ SECTIONS = [
     "## 7. Review at the end",
 ]
 
+METHODOLOGY_SECTIONS = ["## Approach", "## Case selection", "## Procedure", "## Evaluation", "## Limits"]
+
 
 def read(rel):
     return (ROOT / rel).read_text(encoding="utf-8")
@@ -31,6 +33,19 @@ class ResearchGuideTests(unittest.TestCase):
 
     def test_definition_points_to_guide(self):
         self.assertIn("how-to-research.md", read("docs/research-definition.md"))
+
+    def test_methodology_has_all_sections_in_order(self):
+        text = read("docs/methodology.md")
+        positions = [text.index(h + "\n") for h in METHODOLOGY_SECTIONS]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_methodology_in_nav_after_definition(self):
+        nav = read("mkdocs.yml")
+        self.assertIn("Methodology: methodology.md", nav)
+        self.assertLess(nav.index("research-definition.md"), nav.index("methodology.md"))
+
+    def test_definition_points_to_methodology(self):
+        self.assertIn("methodology.md", read("docs/research-definition.md"))
 
     def test_readme_links_guide(self):
         self.assertIn("docs/how-to-research.md", read("README.md"))
