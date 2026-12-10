@@ -55,6 +55,17 @@ class ResearchGuideTests(unittest.TestCase):
         self.assertIn("## Research practice", text)
         self.assertIn("docs/how-to-research.md", text)
 
+    def test_claude_md_requires_reading_methodology(self):
+        practice = read("CLAUDE.md").split("## Research practice", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("docs/methodology.md", practice)
+
+    def test_readme_links_methodology(self):
+        self.assertIn("docs/methodology.md", read("README.md"))
+
+    def test_guide_frame_first_mentions_methodology(self):
+        frame = read("docs/how-to-research.md").split("## 1. Frame first", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("methodology.md", frame)
+
     def test_notes_readme_has_good_note_section(self):
         self.assertIn("## What makes a good note", read("notes/README.md"))
 
@@ -68,6 +79,7 @@ class ResearchGuideTests(unittest.TestCase):
         for skill, token in expected.items():
             with self.subTest(skill=skill):
                 self.assertIn(token, read(f"skills/{skill}/SKILL.md"))
+        self.assertIn("methodology.md", read("skills/new-case/SKILL.md"))
 
 
 if __name__ == "__main__":

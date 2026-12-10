@@ -29,10 +29,10 @@ make serve                                     # docs at http://127.0.0.1:8000
 - `make note`: captures a raw note in `notes/inbox/`.
 - `make new-media`: creates a media project at `media/<format>/<name>/`.
 - `make results`: regenerates `docs/results.md` from `cases/*/case.yaml`.
-- `make doctor`: reports missing tools and how to install them.
+- `make doctor`: reports missing tools and how to install them, and warns while `docs/methodology.md` is still empty.
 - `make hooks`: turns on the git hooks that check branch names and commit messages.
 
-New to running a research? Read the [research playbook](docs/how-to-research.md) for the habits behind these commands.
+New to running a research? Read the [research playbook](docs/how-to-research.md) for the habits behind these commands. Before the first case, describe the research in `docs/research-definition.md` (what you investigate) and `docs/methodology.md` (how you investigate).
 
 ## Git conventions
 

@@ -6,7 +6,7 @@ The commands are the easy part (`make new-case`, `make note`, `make results`). T
 
 ## Quick checklist
 
-- [ ] The question, scope, success criteria and baseline are written down before the first case.
+- [ ] The question, scope, success criteria, baseline and methodology are written down before the first case.
 - [ ] A note is captured after each meaningful step, failures included.
 - [ ] Every external claim has a saved link, an access date and a "verified" or "read only" mark.
 - [ ] Versions, models, settings and exact prompts are recorded for each run.
@@ -22,6 +22,8 @@ Before the first case, fill in [Research Definition](research-definition.md):
 - **Scope:** what is in, and what is deliberately out.
 - **Success criteria:** how you will know a case worked, written before you see results.
 - **Baseline:** what you compare against (a manual approach, a previous tool, a prior result).
+
+Then describe *how* you will investigate in [Methodology](methodology.md): the approach, how cases are selected, the procedure for running one, how results are evaluated, and the known limits. Readers use it to judge your findings, and agents read it before each case. `make doctor` warns while it is still empty.
 
 Without a baseline, "it was fast" means nothing. Without criteria written in advance, it is easy to judge generously after the fact. Revise the definition when you learn something, and note the change as a `decision`.
 
