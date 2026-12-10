@@ -75,9 +75,10 @@ def _git_hooks_ok(env):
 def methodology_filled(path):
     """True when every `## ` section of the methodology page has text beyond the template placeholder."""
     path = Path(path)
-    if not path.is_file():
+    try:
+        text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    except (OSError, UnicodeDecodeError):
         return False
-    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     sections = re.split(r"^## .*$", text, flags=re.M)[1:]
     if not sections:
         return False

@@ -58,6 +58,7 @@ class ResearchGuideTests(unittest.TestCase):
     def test_claude_md_requires_reading_methodology(self):
         practice = read("CLAUDE.md").split("## Research practice", 1)[1].split("\n## ", 1)[0]
         self.assertIn("docs/methodology.md", practice)
+        self.assertIn("If the user declines, go ahead with the case", practice)
 
     def test_readme_links_methodology(self):
         self.assertIn("docs/methodology.md", read("README.md"))

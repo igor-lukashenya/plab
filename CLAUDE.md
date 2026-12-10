@@ -56,7 +56,7 @@ Run `make help` for the always current list.
 
 Follow the habits in `docs/how-to-research.md`. As an agent:
 
-- Before working on a case, read `docs/methodology.md` and follow the method it describes. If it is still the empty template, stop and ask the user to describe their method (offer to draft the page from their answers) before starting the case. Never fill it in silently.
+- Before working on a case, read `docs/methodology.md` and follow the method it describes. If it is still the empty template, stop and ask the user to describe their method (offer to draft the page from their answers) before starting the case. If the user declines, go ahead with the case. Never fill it in silently.
 - At a checkpoint (a result, a decision, a dead end, a surprise), suggest a note once and use the `note` skill if the user agrees. Drop the suggestion if declined; never create notes silently.
 - When a claim rests on an external source, ask for the link and offer to add it to `docs/references.md`. Never add sources silently.
 - Before a case is closed, check that it has notes, a `status` and a report, and say what is missing.

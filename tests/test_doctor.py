@@ -107,6 +107,12 @@ class DoctorTests(unittest.TestCase):
             self.assertFalse(doctor.methodology_filled(Path(d) / "absent.md"))
         self.assertFalse(filled("# Methodology\n\nText.\n"))
 
+    def test_methodology_unreadable_file_is_not_filled(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "methodology.md"
+            path.write_bytes(b"## A\n\ncaf\xe9\n")
+            self.assertFalse(doctor.methodology_filled(path))
+
     def test_methodology_check_is_optional(self):
         results = doctor.check(probes={**ALL_OK, "methodology": False})
         m = next(c for c in results if c.name == "methodology")
