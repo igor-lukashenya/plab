@@ -74,6 +74,16 @@ def run(root, name, title):
     return sorted(changed)
 
 
+def next_steps():
+    """Lines printed after init: what to describe before the first case."""
+    return [
+        "",
+        "Next: describe your research before the first case:",
+        "  docs/research-definition.md  question, scope, success criteria, baseline",
+        "  docs/methodology.md          how you investigate",
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", nargs="?", help="project slug (or env INIT_NAME)")
@@ -84,6 +94,8 @@ def main():
     root = Path(__file__).resolve().parent.parent
     for rel in run(root, name, title):
         print(f"updated {rel}")
+    for line in next_steps():
+        print(line)
 
 
 if __name__ == "__main__":

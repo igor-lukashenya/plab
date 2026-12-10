@@ -108,6 +108,11 @@ class InitTest(unittest.TestCase):
             exec((root / "media/deck/example/build.py").read_text(encoding="utf-8"), ns)
             self.assertEqual(ns["TITLE"], title)
 
+    def test_next_steps_point_to_definition_and_methodology(self):
+        text = "\n".join(init.next_steps())
+        self.assertIn("docs/research-definition.md", text)
+        self.assertIn("docs/methodology.md", text)
+
     def test_init_bad_slug_exits(self):
         for bad in ("", "Bad Name", "UPPER", "-x", "x-", "a--b", "a_b", "a/b"):
             with tempfile.TemporaryDirectory() as tmp:
