@@ -1,6 +1,7 @@
 import io
 import sys
 import os
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from unittest import mock
@@ -19,6 +20,21 @@ def run_main(probes):
     with redirect_stdout(out), mock.patch.dict(os.environ, {"HF_VERSION": "0.0.0-test"}):
         code = doctor.main([], probes=probes)
     return code, out.getvalue()
+
+
+def page(*bodies):
+    text = "# Methodology\n\nIntro.\n\n"
+    for i, body in enumerate(bodies):
+        text += f"## H{i}\n\n<!-- prompt -->\n{body}\n\n"
+    return text
+
+
+def filled(text):
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "methodology.md"
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+        return doctor.methodology_filled(path)
 
 
 class DoctorTests(unittest.TestCase):
@@ -69,6 +85,36 @@ class DoctorTests(unittest.TestCase):
     def test_required_flags(self):
         required = {c.name for c in doctor.check(probes=ALL_OK) if c.required}
         self.assertEqual(required, {"node", "python", "mkdocs", "npx", "hyperframes"})
+
+    def test_methodology_template_is_not_filled(self):
+        self.assertFalse(doctor.methodology_filled(ROOT / "docs" / "methodology.md"))
+
+    def test_methodology_all_sections_written_is_filled(self):
+        self.assertTrue(filled(page("Case studies.", "### Picks\n- three apps", "Steps.")))
+
+    def test_methodology_one_placeholder_left_is_not_filled(self):
+        self.assertFalse(filled(page("Case studies.", "-", "Steps.")))
+
+    def test_methodology_prompt_only_is_not_filled(self):
+        self.assertFalse(filled(page("Case studies.", "", "Steps.")))
+
+    def test_methodology_crlf_same_verdict(self):
+        self.assertTrue(filled(page("A.", "B.").replace("\n", "\r\n")))
+        self.assertFalse(filled(page("A.", "-").replace("\n", "\r\n")))
+
+    def test_methodology_missing_file_or_no_sections_is_not_filled(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(doctor.methodology_filled(Path(d) / "absent.md"))
+        self.assertFalse(filled("# Methodology\n\nText.\n"))
+
+    def test_methodology_check_is_optional(self):
+        results = doctor.check(probes={**ALL_OK, "methodology": False})
+        m = next(c for c in results if c.name == "methodology")
+        self.assertFalse(m.required)
+        self.assertIn("docs/methodology.md", m.fix)
+        code, out = run_main({**ALL_OK, "methodology": False})
+        self.assertEqual(code, 0)
+        self.assertIn("docs/methodology.md", out)
 
 
 if __name__ == "__main__":

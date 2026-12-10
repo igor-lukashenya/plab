@@ -10,7 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHECK_NAMES = ("node", "python", "mkdocs", "npx", "hyperframes", "ffmpeg", "espeak-ng", "chrome-libs", "git-hooks")
+CHECK_NAMES = ("node", "python", "mkdocs", "npx", "hyperframes", "ffmpeg", "espeak-ng", "chrome-libs", "git-hooks",
+               "methodology")
 
 
 @dataclass
@@ -71,6 +72,22 @@ def _git_hooks_ok(env):
     return out.strip() == ".githooks"
 
 
+def methodology_filled(path):
+    """True when every `## ` section of the methodology page has text beyond the template placeholder."""
+    path = Path(path)
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    sections = re.split(r"^## .*$", text, flags=re.M)[1:]
+    if not sections:
+        return False
+    for body in sections:
+        body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+        if not any(line.strip() not in ("", "-") for line in body.split("\n")):
+            return False
+    return True
+
+
 def default_probes(env):
     which = lambda tool: bool(shutil.which(tool, path=env.get("PATH")))  # noqa: E731
     return {
@@ -83,6 +100,7 @@ def default_probes(env):
         "espeak-ng": which("espeak-ng"),
         "chrome-libs": _chrome_libs_ok(env),
         "git-hooks": _git_hooks_ok(env),
+        "methodology": methodology_filled(ROOT / "docs" / "methodology.md"),
     }
 
 
@@ -97,6 +115,7 @@ SPECS = (
     ("espeak-ng", False, "make slides-deps (only needed for AUDIO=1 narration)"),
     ("chrome-libs", False, "make slides-deps"),
     ("git-hooks", False, "make hooks"),
+    ("methodology", False, "describe your method in docs/methodology.md"),
 )
 
 
